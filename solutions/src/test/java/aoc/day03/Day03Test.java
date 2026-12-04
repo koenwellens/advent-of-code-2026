@@ -19,13 +19,13 @@ class Day03Test {
     @PuzzleCases
     void part1(PuzzleInput input, PuzzleOutput output) {
         assertThat(solution.part1(input))
-                .isEqualTo(output.asLong());
+                .isEqualTo(output.asInt());
     }
 
     @PuzzleCases
     void part2(PuzzleInput input, PuzzleOutput output) {
         assertThat(solution.part2(input))
-                .isEqualTo(output.asLong());
+                .isEqualTo(output.asInt());
     }
 
     @Test
