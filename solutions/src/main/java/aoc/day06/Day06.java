@@ -72,8 +72,7 @@ public class Day06 implements Solution<Integer, String> {
                 .reduce(this::intersection)
                 .orElseGet(Set::of));
 
-        throwErrorIfSizeIsNot1(intersection, "coordinate");
-        return intersection.getFirst().toString();
+        return requireSingleElement(intersection, "coordinate").toString();
     }
 
     private Map<Integer, Coordinate> computeActualCorners(
@@ -94,15 +93,12 @@ public class Day06 implements Solution<Integer, String> {
                 .reduce(this::intersection)
                 .orElseGet(Set::of);
 
-        throwErrorIfSizeIsNot1(possibleSquares, "square");
-
-        final var square = possibleSquares.iterator().next();
+        final var square = requireSingleElement(possibleSquares, "square");
 
         for (var entry : possibleCorners.entrySet()) {
             final var possiblePositions = intersection(entry.getValue(), square);
 
-            throwErrorIfSizeIsNot1(possiblePositions, "position");
-            result.put(entry.getKey(), possiblePositions.iterator().next());
+            result.put(entry.getKey(), requireSingleElement(possiblePositions, "position"));
         }
 
         return result;
@@ -190,13 +186,15 @@ public class Day06 implements Solution<Integer, String> {
         return result;
     }
 
-    private <T> void throwErrorIfSizeIsNot1(Collection<T> c, String kind) {
+    private <T> T requireSingleElement(Collection<T> c, String kind) {
         if (c.size() != 1) {
             throw new IllegalStateException(
                     "Expected exactly one %s, but found %d: %s"
                             .formatted(kind, c.size(), c)
             );
         }
+
+        return c.iterator().next();
     }
 
     private record Coordinate(int x, int y) {
