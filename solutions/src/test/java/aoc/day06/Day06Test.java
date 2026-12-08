@@ -25,7 +25,7 @@ class Day06Test {
     @PuzzleCases
     void part2(PuzzleInput input, PuzzleOutput output) {
         assertThat(solution.part2(input))
-                .isEqualTo(output.asInt());
+                .isEqualTo(output.asString());
     }
 
     @Test
